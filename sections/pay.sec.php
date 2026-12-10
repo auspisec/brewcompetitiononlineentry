@@ -123,10 +123,9 @@ else {
 		// Cash Payment
 		if ($_SESSION['prefsCash'] == "Y") {
 			$header1_1 .= sprintf("<h2>%s</h2>",$label_cash);
-			// SAAZ: bank details come from the payment_bank_info DB table (not the language file).
-			// The sender-name and processing-time notes are part of that block, so the upstream
-			// $pay_text_016 line (a mail-in-cash receipt note) is not repeated here.
+			// SAAZ: bank details come from the payment_bank_info DB table (not the language file)
 			$page_info1 .= sprintf("<p>%s</p>",payment_bank_transfer_text());
+			$page_info1 .= sprintf("<p>%s</p>",$pay_text_016);
 		}
 
 		if ($_SESSION['prefsCheck'] == "Y") {
