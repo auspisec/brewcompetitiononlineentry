@@ -940,6 +940,7 @@ $pay_text_015 = "위 금액을 아래 계좌로 은행 이체해 주십시오:";
 $label_bank = "은행";
 $label_account_number = "계좌번호";
 $label_account_holder = "수취인";
+$pay_text_bank_transfer_note = "결제하신 금액이 시스템에 납부 완료로 반영되기까지 며칠이 걸릴 수 있으니 참고해 주십시오.";
 $pay_text_016 = "은행 거래 시 등록자 명의와 이체 명의가 일치하는지 확인해 주십시오.";
 $pay_text_017 = "Your payment confirmation email is your entry receipt. Include a copy with your entries as proof of payment.";
 $pay_text_018 = "Select the <em>Pay with PayPal</em> button below to pay online.";

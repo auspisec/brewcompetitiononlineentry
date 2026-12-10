@@ -940,6 +940,7 @@ $pay_text_015 = "Please transfer the above amount to the bank account below:";
 $label_bank = "Bank";
 $label_account_number = "Account Number";
 $label_account_holder = "Recipient";
+$pay_text_bank_transfer_note = "Please note that it may take a few days before your payment is reflected as paid in our system.";
 $pay_text_016 = "Your returned score sheets will serve as your entry receipt.";
 $pay_text_017 = "Your payment confirmation email is your entry receipt.";
 $pay_text_018 = "Select the <em>Pay with PayPal</em> button below to pay online.";
