@@ -64,17 +64,23 @@ if (!function_exists("get_payment_bank_info")) {
      * the table/values are not (yet) configured.
      */
     function payment_bank_transfer_text() {
-        global $pay_text_015, $label_bank, $label_account_number, $label_account_holder, $pay_text_bank_transfer_note;
+        global $pay_text_015, $label_bank, $label_account_number, $label_account_holder,
+               $pay_text_bank_name_match_note, $pay_text_bank_transfer_note;
 
         $bank = get_payment_bank_info();
 
-        // Trailing note (translated). Absent in languages that don't define it,
-        // in which case it is simply omitted.
-        $note = (isset($pay_text_bank_transfer_note) && $pay_text_bank_transfer_note !== "") ? "<p>".$pay_text_bank_transfer_note."</p>" : "";
+        // Trailing notes (translated), in order: the sender-name warning first,
+        // then the processing-time note. Each is omitted when the active
+        // language does not define it.
+        $notes = "";
+        if (isset($pay_text_bank_name_match_note) && $pay_text_bank_name_match_note !== "")
+            $notes .= "<p>".$pay_text_bank_name_match_note."</p>";
+        if (isset($pay_text_bank_transfer_note) && $pay_text_bank_transfer_note !== "")
+            $notes .= "<p>".$pay_text_bank_transfer_note."</p>";
 
         if (empty($bank) || (empty($bank['bank_name']) && empty($bank['account_number']))) {
             // Not configured yet: show the plain decode sentence.
-            return $pay_text_015.$note;
+            return $pay_text_015.$notes;
         }
 
         $html  = $pay_text_015;
@@ -83,7 +89,7 @@ if (!function_exists("get_payment_bank_info")) {
         if (!empty($bank['account_number'])) $html .= "<li>".htmlspecialchars($label_account_number).": ".htmlspecialchars($bank['account_number'])."</li>";
         if (!empty($bank['account_holder'])) $html .= "<li>".htmlspecialchars($label_account_holder).": ".htmlspecialchars($bank['account_holder'])."</li>";
         $html .= "</ul>";
-        $html .= $note;
+        $html .= $notes;
 
         return $html;
     }
