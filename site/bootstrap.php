@@ -467,5 +467,33 @@ if ($setup_success) {
 	    
 	}
 
+	else {
+
+		// Production cache-busting. The web server serves js/css with a long
+		// max-age, so without a token in the URL a deploy leaves returning
+		// browsers on the old file until that max-age expires - long enough
+		// that a JS fix appears to have done nothing, and long enough that a
+		// renamed JS variable leaves the old script running against the new
+		// page. The token is the file's modification time: it changes exactly
+		// when the file does, so ordinary browser caching still works between
+		// deploys, and every deploy invalidates the asset on first request.
+		// (DEBUG/TESTING above keeps the time()-based buster.)
+		$asset_versioned = function ($url) {
+			$path = parse_url($url, PHP_URL_PATH);
+			$file = ROOT.ltrim(dirname($path), "/").DIRECTORY_SEPARATOR.basename($path);
+			return (is_file($file)) ? $url."?v=".filemtime($file) : $url;
+		};
+
+		$js_app_url = $asset_versioned($js_app_url);
+		$js_app_pub_url = $asset_versioned($js_app_pub_url);
+		$js_invoke_url = $asset_versioned($js_invoke_url);
+		$js_eval_url = $asset_versioned($js_eval_url);
+		$js_add_edit_entry_url = $asset_versioned($js_add_edit_entry_url);
+		$js_user_url = $asset_versioned($js_user_url);
+		$theme = $asset_versioned($theme);
+		$css_common_url = $asset_versioned($css_common_url);
+
+	}
+
 } // end if ($setup_success);
 ?>
