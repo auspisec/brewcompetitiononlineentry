@@ -18,6 +18,8 @@ include (DB.'dropoff.db.php');
 include (DB.'judging_locations.db.php');
 include (DB.'styles.db.php');
 include (DB.'entry_info.db.php');
+// SAAZ: the club's PayPal link lives in the payment_bank_info row, not a language file
+include (DB.'bank_info.db.php');
 
 $primary_page_info = "";
 $header1_1 = "";
@@ -325,6 +327,11 @@ if ($show_entries) {
 			if ($_SESSION['prefsCash'] == "Y") $page_info6 .= sprintf("<li>%s</li>",$entry_info_text_032);
 			if ($_SESSION['prefsCheck'] == "Y") $page_info6 .= sprintf("<li>%s <em>%s</em></li>",$entry_info_text_033,$_SESSION['prefsCheckPayee']);
 			if ($_SESSION['prefsPaypal'] == "Y") $page_info6 .= sprintf("<li>%s</li>",$entry_info_text_034);
+			// SAAZ: list the club's own PayPal link (international entries) as a second
+			// accepted method, on the same condition the pay page uses to offer it.
+			$bank = get_payment_bank_info();
+			if (!empty($bank['paypal_url']) && isset($entry_info_text_paypal_intl) && $entry_info_text_paypal_intl !== "")
+				$page_info6 .= sprintf("<li>%s</li>",$entry_info_text_paypal_intl);
 			$page_info6 .= "</ul>";
 
 		}
