@@ -641,8 +641,12 @@ if (($admin_role) || ((($judging_past == 0) && ($registration_open == 2) && ($en
 
                 }
 
-                // Required and optional info only headers
-                if (($go == "csv") && ($action == "required") && ($tb == "required")) {
+                // Required/optional info headers. The blind variant (action=blind)
+                // shares these columns verbatim - it exists so organizers can get
+                // the same report for EVERY entry, including entries where the
+                // brewer left no required or optional info. Participant data is
+                // excluded from both: no name, email, address, club or entry name.
+                if (($go == "csv") && (($action == "required") || ($action == "blind")) && (($tb == "required") || ($tb == "blind"))) {
                     $a[] = array(
                         $label_entry_number,
                         $label_judging_number,
@@ -879,9 +883,12 @@ if (($admin_role) || ((($judging_past == 0) && ($registration_open == 2) && ($en
 
                         }
 
-                        if (($go == "csv") && ($action == "required") && ($tb == "required")) {
+                        if (($go == "csv") && (($action == "required") || ($action == "blind")) && (($tb == "required") || ($tb == "blind"))) {
 
-                            if ((!empty($row_sql['brewInfo'])) || (!empty($row_sql['brewInfoOptional']))) {
+                            // action=required lists only entries that actually carry
+                            // required/optional info; action=blind lists every entry,
+                            // so it must not filter on those fields.
+                            if (($action == "blind") || (!empty($row_sql['brewInfo'])) || (!empty($row_sql['brewInfoOptional']))) {
                                 
                                 $a[] = array(
                                     $entryNo,
