@@ -2253,6 +2253,7 @@ if ($recently_updated) {
                                         <li><a target="_blank" href="<?php echo $base_url; ?>includes/output.inc.php?section=export-entries&amp;go=csv&amp;tb=nopay&amp;view=all">Non-Paid Entries</a></li>
                                         <li><a target="_blank" href="<?php echo $base_url; ?>includes/output.inc.php?section=export-entries&amp;go=csv&amp;tb=nopay">Non-Paid &amp; Received Entries</a></li>
                                         <li><a target="_blank" href="<?php echo $base_url; ?>includes/output.inc.php?section=export-entries&amp;go=csv&amp;action=required&amp;tb=required">Entries with Required &amp; Optional Info</a></li>
+                                        <li><a target="_blank" href="<?php echo $base_url; ?>includes/output.inc.php?section=export-entries&amp;go=csv&amp;action=blind&amp;tb=blind">All Entries: Required &amp; Optional Info</a> <em class="small text-muted">no participant data</em></li>
                                     </ul>
                                 </div>
                             </div>

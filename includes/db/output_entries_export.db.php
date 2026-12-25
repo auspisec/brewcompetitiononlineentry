@@ -24,6 +24,8 @@ if (($filter != "winners") || ($tb != "winners")) {
 		if ((($filter == "nopay") || ($tb == "nopay")) && ($bid == "default") && ($view == "default")) { $query_sql .= " WHERE (brewPaid <> 1 OR brewPaid IS NULL) AND brewReceived = '1' AND comp_id=?"; $params_sql[] = $_SESSION['comp_id']; }
 		if ((($filter == "nopay") || ($tb == "nopay")) && ($bid == "default") && ($view == "all")) { $query_sql .= " WHERE (brewPaid <> 1 OR brewPaid IS NULL) AND comp_id=?"; $params_sql[] = $_SESSION['comp_id']; }
 		if ((($filter == "required") || ($tb == "required")) && ($bid == "default") && ($view == "default")) { $query_sql .= " WHERE (brewInfo IS NOT NULL) OR (brewComments IS NOT NULL) OR (brewInfoOptional IS NOT NULL) AND comp_id=?"; $params_sql[] = $_SESSION['comp_id']; }
+		// action=blind: every entry, so no field-level WHERE - just a stable order.
+		if ((($filter == "blind") || ($tb == "blind")) && ($bid == "default") && ($view == "default")) { $query_sql .= " WHERE comp_id=? ORDER BY id ASC"; $params_sql[] = $_SESSION['comp_id']; }
 
 	}
 
@@ -36,6 +38,8 @@ if (($filter != "winners") || ($tb != "winners")) {
 		if ((($filter == "nopay") || ($tb == "nopay")) && ($bid == "default") && ($view == "default")) $query_sql .= " WHERE (brewPaid <> 1 OR brewPaid IS NULL) AND brewReceived = '1'";
 		if ((($filter == "nopay") || ($tb == "nopay")) && ($bid == "default") && ($view == "all")) $query_sql .= " WHERE (brewPaid <> 1 OR brewPaid IS NULL)";
 		if ((($filter == "required") || ($tb == "required")) && ($bid == "default") && ($view == "default")) $query_sql .= " WHERE (brewInfo IS NOT NULL) OR (brewComments IS NOT NULL) OR (brewInfoOptional IS NOT NULL) ORDER BY id ASC";
+		// action=blind: every entry, so no field-level WHERE - just a stable order.
+		if ((($filter == "blind") || ($tb == "blind")) && ($bid == "default") && ($view == "default")) $query_sql .= " ORDER BY id ASC";
 	}
 
 }
